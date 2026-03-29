@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta · Viaje a Japón 🗾 Noviembre 2026</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f2f2f2;color:#333;line-height:1.6}
+
+    /* ── HEADER ── */
+    .header{background:linear-gradient(135deg,#a31621,#6b0f1a);color:#fff;padding:2rem 1.5rem;text-align:center}
+    .header h1{font-size:1.65rem;margin-bottom:.4rem}
+    .header .sub{font-size:.9rem;opacity:.88;max-width:560px;margin:.4rem auto 0}
+
+    /* ── LEYENDA PESOS ── */
+    .legend{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.75rem 1rem;background:#fff;border-bottom:1px solid #e0e0e0;font-size:.78rem;color:#555}
+    .legend-item{display:flex;align-items:center;gap:.3rem}
+    .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+    .dot-r{background:#c0392b}.dot-y{background:#e67e22}.dot-g{background:#27ae60}
+
+    /* ── LAYOUT ── */
+    .container{max-width:740px;margin:0 auto;padding:1.25rem 1rem 2rem}
+
+    /* ── SECTION CARD ── */
+    .section-card{background:#fff;border-radius:14px;padding:1.5rem;margin-bottom:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+    .section-header{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem;padding-bottom:.75rem;border-bottom:2px solid #f0f0f0}
+    .section-icon{font-size:1.4rem}
+    .section-title{font-size:1.1rem;font-weight:700;color:#a31621}
+    .section-intro{font-size:.82rem;color:#555;background:#fff8f8;border-left:3px solid #a31621;border-radius:4px;padding:.7rem .9rem;margin-bottom:1.1rem;line-height:1.55}
+    .section-intro a{color:#a31621;font-weight:600;text-decoration:none}
+    .section-intro a:hover{text-decoration:underline}
+
+    /* ── QUESTION ── */
+    .question{margin-bottom:1.7rem}
+    .question:last-child{margin-bottom:0}
+    .q-label{font-weight:600;font-size:.93rem;color:#222;margin-bottom:.35rem;display:flex;align-items:flex-start;gap:.45rem;flex-wrap:wrap}
+    .q-num{color:#a31621;font-weight:700;min-width:26px;flex-shrink:0}
+    .q-hint{font-size:.78rem;color:#777;font-style:italic;margin:.2rem 0 .55rem 26px;line-height:1.5}
+    .req-star{color:#a31621}
+
+    /* peso badges */
+    .badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.7rem;font-weight:600;padding:.1rem .4rem;border-radius:20px;white-space:nowrap}
+    .badge-r{background:#fde8e8;color:#a31621}
+    .badge-y{background:#fef3e2;color:#c0700a}
+    .badge-g{background:#e8f8ee;color:#1e7e45}
+
+    /* ── OPTIONS (radio / checkbox) ── */
+    .options{display:flex;flex-direction:column;gap:.35rem;margin-left:26px}
+    .opt-label{display:flex;align-items:flex-start;gap:.5rem;padding:.48rem .75rem;border-radius:8px;border:1.5px solid #e8e8e8;cursor:pointer;transition:background .13s,border-color .13s}
+    .opt-label:hover{background:#fff2f2;border-color:#a31621}
+    .opt-label input{margin-top:2px;accent-color:#a31621;flex-shrink:0}
+    .opt-text{font-size:.88rem;line-height:1.45}
+    .opt-text em{color:#888;font-size:.82rem}
+
+    /* ── GRID (calificación 1-5) ── */
+    .grid-wrap{margin-left:26px}
+    .grid-hint{font-size:.78rem;color:#888;margin-bottom:.5rem}
+    .grid-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.55rem .5rem;border-bottom:1px solid #f2f2f2}
+    .grid-row:last-child{border-bottom:none}
+    .grid-row-lbl{flex:1;font-size:.86rem;color:#333}
+    .grid-row select{width:185px;flex-shrink:0;padding:.38rem .5rem;border:1.5px solid #ddd;border-radius:7px;font-size:.84rem;background:#fff;cursor:pointer;color:#333}
+    .grid-row select:focus{border-color:#a31621;outline:none}
+
+    /* ── TEXTAREA ── */
+    textarea{width:100%;margin-left:26px;width:calc(100% - 26px);padding:.7rem;border:1.5px solid #ddd;border-radius:8px;font-size:.88rem;font-family:inherit;resize:vertical;min-height:90px;color:#333}
+    textarea:focus{border-color:#a31621;outline:none}
+
+    /* ── ERRORS ── */
+    .err{color:#a31621;font-size:.8rem;margin-top:.35rem;margin-left:26px;display:none}
+
+    /* ── SUBMIT ── */
+    .submit-area{background:#fff;border-radius:14px;padding:1.5rem;margin-bottom:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.07);text-align:center}
+    .submit-area p{color:#666;font-size:.85rem;margin-bottom:.9rem}
+    .btn-submit{background:#a31621;color:#fff;border:none;padding:.9rem 2.5rem;font-size:1rem;font-weight:700;border-radius:10px;cursor:pointer;width:100%;max-width:320px;transition:background .18s;letter-spacing:.02em}
+    .btn-submit:hover{background:#8b1019}
+    .err-general{color:#a31621;font-size:.85rem;margin-top:.6rem;display:none}
+
+    /* ── RESULTS PANEL ── */
+    #results-panel{display:none;background:#fff;border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+    #results-panel h2{color:#a31621;margin-bottom:.4rem;font-size:1.15rem}
+    #results-panel .sub2{font-size:.83rem;color:#666;margin-bottom:.9rem}
+    #results-text{background:#f9f9f9;border:1px solid #eee;border-radius:8px;padding:.9rem;font-family:'Courier New',monospace;font-size:.75rem;white-space:pre-wrap;max-height:280px;overflow-y:auto;margin-bottom:1rem;color:#333;line-height:1.6}
+    .btn-act{display:block;padding:.75rem 1.5rem;border-radius:10px;font-size:.93rem;font-weight:700;cursor:pointer;border:none;width:100%;margin-bottom:.7rem;text-align:center;text-decoration:none;letter-spacing:.01em}
+    .btn-copy{background:#2c3e50;color:#fff}
+    .btn-copy:hover{background:#1a252f}
+    .btn-wa{background:#25d366;color:#fff}
+    .btn-wa:hover{background:#1da855}
+    .results-note{font-size:.73rem;color:#aaa;text-align:center;margin-top:.4rem}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:500px){
+      .header h1{font-size:1.3rem}
+      .section-card{padding:1.1rem .9rem}
+      .grid-row{flex-direction:column;align-items:flex-start}
+      .grid-row select{width:100%}
+      .badge{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div style="font-size:2.2rem;margin-bottom:.45rem">🗾</div>
+  <h1>Encuesta · Viaje a Japón</h1>
+  <p class="sub">Noviembre 2026 &nbsp;·&nbsp; Alberto · Silvia · Fernando · Miguel</p>
+  <p class="sub" style="margin-top:.35rem;font-size:.8rem;opacity:.75">Tus respuestas nos ayudarán a planificar el mejor itinerario para todos &nbsp;·&nbsp; ~10 minutos</p>
+</div>
+
+<!-- LEYENDA DE PESOS -->
+<div class="legend">
+  <strong style="margin-right:.3rem">Peso de cada pregunta:</strong>
+  <span class="legend-item"><span class="dot dot-r"></span>Crítico — condiciona el itinerario</span>
+  <span class="legend-item"><span class="dot dot-y"></span>Alto — requiere consenso del grupo</span>
+  <span class="legend-item"><span class="dot dot-g"></span>Medio — se puede negociar</span>
+</div>
+
+<div class="container">
+<form id="survey" novalidate>
+
+<!-- ════════════════════════════════════
+     SECCIÓN 1 · GENERALIDADES
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">👤</span>
+    <span class="section-title">Sección 1 &nbsp;·&nbsp; Generalidades del viajero</span>
+  </div>
+
+  <!-- P1 -->
+  <div class="question" id="w-p1">
+    <div class="q-label">
+      <span class="q-num">P1.</span>
+      <span>¿Cuál es tu nombre? <span class="req-star">*</span></span>
+      <span class="badge badge-r">🔴 Crítico</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p1" value="Alberto Acero"><span class="opt-text">Alberto Acero</span></label>
+      <label class="opt-label"><input type="radio" name="p1" value="Silvia Alvarado"><span class="opt-text">Silvia Alvarado</span></label>
+      <label class="opt-label"><input type="radio" name="p1" value="Fernando de Castro"><span class="opt-text">Fernando de Castro</span></label>
+      <label class="opt-label"><input type="radio" name="p1" value="Miguel Acero"><span class="opt-text">Miguel Acero</span></label>
+    </div>
+    <div class="err" id="e-p1">Por favor selecciona tu nombre.</div>
+  </div>
+
+  <!-- P2 -->
+  <div class="question" id="w-p2">
+    <div class="q-label">
+      <span class="q-num">P2.</span>
+      <span>¿Cuántos días ideales contemplas para el viaje (sin contar vuelos)? <span class="req-star">*</span></span>
+      <span class="badge badge-r">🔴 Crítico</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p2" value="13 a 15 días"><span class="opt-text">13 a 15 días</span></label>
+      <label class="opt-label"><input type="radio" name="p2" value="16 a 18 días"><span class="opt-text">16 a 18 días</span></label>
+      <label class="opt-label"><input type="radio" name="p2" value="18 a 20 días"><span class="opt-text">18 a 20 días</span></label>
+      <label class="opt-label"><input type="radio" name="p2" value="Más de 20 días"><span class="opt-text">Más de 20 días</span></label>
+    </div>
+    <div class="err" id="e-p2">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P3 -->
+  <div class="question" id="w-p3">
+    <div class="q-label">
+      <span class="q-num">P3.</span>
+      <span>¿Cómo prefieres el ritmo diario del viaje? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p3" value="Relajado"><span class="opt-text">Relajado: pocas actividades y mucho tiempo libre</span></label>
+      <label class="opt-label"><input type="radio" name="p3" value="Moderado"><span class="opt-text">Moderado: actividades planificadas con pausas</span></label>
+      <label class="opt-label"><input type="radio" name="p3" value="Intenso"><span class="opt-text">Intenso: aprovechar al máximo cada día</span></label>
+    </div>
+    <div class="err" id="e-p3">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P4 -->
+  <div class="question" id="w-p4">
+    <div class="q-label">
+      <span class="q-num">P4.</span>
+      <span>¿Cuántas horas de caminata diaria toleras cómodamente? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p4" value="Entre 2 y 3 horas"><span class="opt-text">Entre 2 y 3 horas</span></label>
+      <label class="opt-label"><input type="radio" name="p4" value="Entre 3 y 5 horas"><span class="opt-text">Entre 3 y 5 horas</span></label>
+      <label class="opt-label"><input type="radio" name="p4" value="Entre 5 y 7 horas"><span class="opt-text">Entre 5 y 7 horas</span></label>
+      <label class="opt-label"><input type="radio" name="p4" value="Más de 7 horas"><span class="opt-text">Más de 7 horas</span></label>
+    </div>
+    <div class="err" id="e-p4">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P5 -->
+  <div class="question" id="w-p5">
+    <div class="q-label">
+      <span class="q-num">P5.</span>
+      <span>¿Con qué frecuencia necesitas tiempo personal durante el viaje? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p5" value="Rara vez"><span class="opt-text">Rara vez, prefiero estar siempre en grupo</span></label>
+      <label class="opt-label"><input type="radio" name="p5" value="Ocasionalmente"><span class="opt-text">Ocasionalmente, una tarde cada varios días</span></label>
+      <label class="opt-label"><input type="radio" name="p5" value="Frecuentemente"><span class="opt-text">Frecuentemente, necesito espacio propio a diario</span></label>
+    </div>
+    <div class="err" id="e-p5">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P6 -->
+  <div class="question" id="w-p6">
+    <div class="q-label">
+      <span class="q-num">P6.</span>
+      <span>¿Cómo te sientes respecto a madrugar para actividades especiales? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p6" value="Sin problema, soy madrugador/a"><span class="opt-text">Sin problema, soy madrugador/a</span></label>
+      <label class="opt-label"><input type="radio" name="p6" value="Acepto ocasionalmente si vale la pena"><span class="opt-text">Acepto madrugar ocasionalmente si vale la pena</span></label>
+      <label class="opt-label"><input type="radio" name="p6" value="Prefiero evitarlo"><span class="opt-text">Prefiero evitarlo al máximo</span></label>
+    </div>
+    <div class="err" id="e-p6">Por favor selecciona una opción.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SECCIÓN 2 · ITINERARIO Y CIUDADES
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">🗺️</span>
+    <span class="section-title">Sección 2 &nbsp;·&nbsp; Itinerario y ciudades</span>
+  </div>
+  <div class="section-intro">
+    📌 <strong>Antes de responder esta sección</strong>, te invitamos a explorar brevemente las zonas del viaje en el sitio oficial de turismo de Japón:<br><br>
+    🏙️ <a href="https://www.japan.travel/en/destinations/kanto/tokyo/" target="_blank">Tokio y alrededores</a> &nbsp;·&nbsp;
+    🗻 <a href="https://www.japan.travel/en/destinations/chubu/shizuoka/fuji/" target="_blank">Hakone y Monte Fuji</a> &nbsp;·&nbsp;
+    ⛩️ <a href="https://www.japan.travel/en/destinations/kansai/kyoto/" target="_blank">Kioto, Nara y Osaka</a> &nbsp;·&nbsp;
+    🕊️ <a href="https://www.japan.travel/en/destinations/chugoku/hiroshima/" target="_blank">Hiroshima y Miyajima</a> &nbsp;·&nbsp;
+    🏯 <a href="https://www.japan.travel/en/destinations/kansai/hyogo/himeji/" target="_blank">Himeji</a>
+  </div>
+
+  <!-- P7: GRID ZONAS -->
+  <div class="question" id="w-p7">
+    <div class="q-label">
+      <span class="q-num">P7.</span>
+      <span>Califica cada zona según su importancia para ti <span class="req-star">*</span></span>
+      <span class="badge badge-r">🔴 Crítico</span>
+    </div>
+    <div class="q-hint">1 = más importante &nbsp;·&nbsp; 5 = menos importante. Asigna un valor a cada zona.</div>
+    <div class="grid-wrap">
+      <div class="grid-row">
+        <span class="grid-row-lbl">🏙️ Tokio y alrededores <em style="color:#aaa;font-size:.8rem">(Nikko, Kamakura)</em></span>
+        <select name="p7_tokyo">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">🗻 Hakone y Monte Fuji</span>
+        <select name="p7_hakone">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">⛩️ Kioto, Nara y Osaka</span>
+        <select name="p7_kyoto">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">🕊️ Hiroshima y Miyajima</span>
+        <select name="p7_hiroshima">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">🏯 Himeji <em style="color:#aaa;font-size:.8rem">(Castillo Patrimonio UNESCO)</em></span>
+        <select name="p7_himeji">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+    </div>
+    <div class="err" id="e-p7">Por favor califica todas las zonas.</div>
+  </div>
+
+  <!-- P8 -->
+  <div class="question" id="w-p8">
+    <div class="q-label">
+      <span class="q-num">P8.</span>
+      <span>¿Qué te interesa de la región de Hakone y el Monte Fuji? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="q-hint">En noviembre el Fuji ya tiene nieve en la cima y no es temporada de ascenso (cerrado oct–abr). La visita consiste en apreciarlo desde Hakone: crucero por el lago Ashi, teleférico con vistas al volcán, aguas termales y paisajes otoñales.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p8" value="Imprescindible, no me lo perdería"><span class="opt-text">Me interesa mucho, es una visita que no me perdería</span></label>
+      <label class="opt-label"><input type="radio" name="p8" value="Me interesa si encaja en el itinerario"><span class="opt-text">Me interesa si encaja bien en el itinerario</span></label>
+      <label class="opt-label"><input type="radio" name="p8" value="Me da igual"><span class="opt-text">Me da igual</span></label>
+      <label class="opt-label"><input type="radio" name="p8" value="No me llama especialmente"><span class="opt-text">No me llama especialmente</span></label>
+    </div>
+    <div class="err" id="e-p8">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P9 -->
+  <div class="question" id="w-p9">
+    <div class="q-label">
+      <span class="q-num">P9.</span>
+      <span>¿Qué tan importante es para ti visitar Hiroshima y Miyajima? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="q-hint">Hiroshima alberga el Parque Memorial de la Paz y el Museo de la Bomba Atómica — una visita de gran peso histórico y emocional. Miyajima es una isla sagrada a 30 min en ferry, famosa por el <em>torii</em> flotante del Santuario Itsukushima, uno de los paisajes más icónicos de Japón.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p9" value="Imprescindible, no me lo perdería"><span class="opt-text">Es imprescindible, no me lo perdería</span></label>
+      <label class="opt-label"><input type="radio" name="p9" value="Me interesa si encaja en el itinerario"><span class="opt-text">Me interesa si encaja en el itinerario</span></label>
+      <label class="opt-label"><input type="radio" name="p9" value="Me da igual"><span class="opt-text">Me da igual</span></label>
+      <label class="opt-label"><input type="radio" name="p9" value="No me llama especialmente"><span class="opt-text">No me llama especialmente</span></label>
+    </div>
+    <div class="err" id="e-p9">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P10 -->
+  <div class="question" id="w-p10">
+    <div class="q-label">
+      <span class="q-num">P10.</span>
+      <span>¿Cómo prefieres los traslados entre ciudades? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p10" value="Siempre en tren (Shinkansen)"><span class="opt-text">Siempre en tren (Shinkansen u otros)</span></label>
+      <label class="opt-label"><input type="radio" name="p10" value="Mezcla de tren y bus según conveniencia"><span class="opt-text">Mezcla de tren y bus según conveniencia</span></label>
+      <label class="opt-label"><input type="radio" name="p10" value="Bus si es más económico"><span class="opt-text">Bus si es significativamente más económico</span></label>
+      <label class="opt-label"><input type="radio" name="p10" value="Me adapto al grupo"><span class="opt-text">Me adapto a lo que decida el grupo</span></label>
+    </div>
+    <div class="err" id="e-p10">Por favor selecciona una opción.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SECCIÓN 3 · EXPERIENCIAS Y CULTURA
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">⛩️</span>
+    <span class="section-title">Sección 3 &nbsp;·&nbsp; Experiencias y cultura</span>
+  </div>
+
+  <!-- P11: GRID EXPERIENCIAS -->
+  <div class="question" id="w-p11">
+    <div class="q-label">
+      <span class="q-num">P11.</span>
+      <span>Califica cada tipo de experiencia según su importancia para ti <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="q-hint">1 = más importante &nbsp;·&nbsp; 5 = menos importante. Asigna un valor a cada categoría.</div>
+    <div class="grid-wrap">
+      <div class="grid-row">
+        <span class="grid-row-lbl">🏛️ Cultura e historia <em style="color:#aaa;font-size:.8rem">(templos, santuarios, museos)</em></span>
+        <select name="p11_cultura">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">🌿 Naturaleza <em style="color:#aaa;font-size:.8rem">(parques, montañas, jardines)</em></span>
+        <select name="p11_naturaleza">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">🍜 Gastronomía y mercados locales</span>
+        <select name="p11_gastro">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">📷 Fotografía y paisajes urbanos</span>
+        <select name="p11_foto">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+      <div class="grid-row">
+        <span class="grid-row-lbl">🍵 Experiencias únicas <em style="color:#aaa;font-size:.8rem">(onsen, ceremonia de té, vida tradicional)</em></span>
+        <select name="p11_unicas">
+          <option value="">Selecciona…</option>
+          <option value="1">1 — Más importante</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5 — Menos importante</option>
+        </select>
+      </div>
+    </div>
+    <div class="err" id="e-p11">Por favor califica todos los tipos de experiencia.</div>
+  </div>
+
+  <!-- P12 -->
+  <div class="question" id="w-p12">
+    <div class="q-label">
+      <span class="q-num">P12.</span>
+      <span>¿Cuál es tu nivel de interés en visitar templos y santuarios? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p12" value="Muy alto: quiero visitar todos los posibles"><span class="opt-text">Muy alto: quiero visitar todos los posibles</span></label>
+      <label class="opt-label"><input type="radio" name="p12" value="Alto: me interesan los más relevantes"><span class="opt-text">Alto: me interesan los más relevantes</span></label>
+      <label class="opt-label"><input type="radio" name="p12" value="Medio: uno o dos por ciudad es suficiente"><span class="opt-text">Medio: uno o dos por ciudad es suficiente</span></label>
+      <label class="opt-label"><input type="radio" name="p12" value="Bajo: prefiero otro tipo de sitios"><span class="opt-text">Bajo: prefiero otro tipo de sitios</span></label>
+    </div>
+    <div class="err" id="e-p12">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P13 -->
+  <div class="question" id="w-p13">
+    <div class="q-label">
+      <span class="q-num">P13.</span>
+      <span>¿Qué experiencia cultural sería la más prioritaria para ti? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p13" value="Ceremonia del té">
+        <span class="opt-text">Ceremonia del té &nbsp;<em>(experiencia guiada de 30–60 min, matcha preparado ritualmente en sala tradicional)</em></span>
+      </label>
+      <label class="opt-label"><input type="radio" name="p13" value="Kabuki u otro teatro tradicional">
+        <span class="opt-text">Kabuki u otro teatro tradicional &nbsp;<em>(obras con vestuario elaborado; funciones regulares en Tokio y Osaka)</em></span>
+      </label>
+      <label class="opt-label"><input type="radio" name="p13" value="Onsen en entorno natural">
+        <span class="opt-text">Onsen en entorno natural &nbsp;<em>(baños termales al aire libre; frecuentes en Hakone y zonas montañosas)</em></span>
+      </label>
+      <label class="opt-label"><input type="radio" name="p13" value="Ninguna en particular, me abro a lo que surja">
+        <span class="opt-text">Ninguna en particular, me abro a lo que surja</span>
+      </label>
+    </div>
+    <div class="err" id="e-p13">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P14 -->
+  <div class="question" id="w-p14">
+    <div class="q-label">
+      <span class="q-num">P14.</span>
+      <span>¿Qué tan importante es para ti dedicar tiempo a compras durante el viaje? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p14" value="Muy importante: necesito tiempo planificado para compras"><span class="opt-text">Muy importante: necesito tiempo planificado específicamente para compras</span></label>
+      <label class="opt-label"><input type="radio" name="p14" value="Importante: quisiera incluir algunas paradas de compras"><span class="opt-text">Importante: me gustaría incluir algunas paradas de compras</span></label>
+      <label class="opt-label"><input type="radio" name="p14" value="Poco importante: solo recuerdos puntuales"><span class="opt-text">Poco importante: compraría solo recuerdos puntuales</span></label>
+      <label class="opt-label"><input type="radio" name="p14" value="No me interesa, prefiero dedicar el tiempo a otras actividades"><span class="opt-text">No me interesa, prefiero dedicar ese tiempo a otras actividades</span></label>
+    </div>
+    <div class="err" id="e-p14">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P15: CHECKBOXES (múltiple) -->
+  <div class="question" id="w-p15">
+    <div class="q-label">
+      <span class="q-num">P15.</span>
+      <span>¿Qué tipo de compras te interesan más en Japón? <span class="req-star">*</span> &nbsp;<em style="font-weight:400;font-size:.82rem">(puedes elegir varias)</em></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="checkbox" name="p15" value="Electrónica y tecnología (Akihabara, Yodobashi)">
+        <span class="opt-text">Electrónica y tecnología &nbsp;<em>(Akihabara, Yodobashi)</em></span></label>
+      <label class="opt-label"><input type="checkbox" name="p15" value="Moda y tendencias (Harajuku, Shinjuku, Shibuya)">
+        <span class="opt-text">Moda y tendencias &nbsp;<em>(Harajuku, Shinjuku, Shibuya)</em></span></label>
+      <label class="opt-label"><input type="checkbox" name="p15" value="Artesanías y productos tradicionales (cerámica, telas, souvenirs)">
+        <span class="opt-text">Artesanías y productos tradicionales &nbsp;<em>(cerámica, telas, souvenirs)</em></span></label>
+      <label class="opt-label"><input type="checkbox" name="p15" value="Cosméticos y farmacia japonesa (Matsumoto Kiyoshi, Don Quijote)">
+        <span class="opt-text">Cosméticos y farmacia japonesa &nbsp;<em>(Matsumoto Kiyoshi, Don Quijote)</em></span></label>
+      <label class="opt-label"><input type="checkbox" name="p15" value="Gastronomía para llevar (tés, snacks, especias)">
+        <span class="opt-text">Gastronomía para llevar &nbsp;<em>(tés, snacks, especias)</em></span></label>
+      <label class="opt-label"><input type="checkbox" name="p15" value="Mercados locales más que centros comerciales">
+        <span class="opt-text">Mercados locales más que grandes centros comerciales</span></label>
+    </div>
+    <div class="err" id="e-p15">Por favor selecciona al menos una opción.</div>
+  </div>
+
+  <!-- P16 -->
+  <div class="question" id="w-p16">
+    <div class="q-label">
+      <span class="q-num">P16.</span>
+      <span>¿Cuál es tu nivel de interés en la vida nocturna de Tokio? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="q-hint">Shinjuku y Shibuya ofrecen una escena nocturna muy activa: izakayas, bares de cócteles, karaoke, clubes y calles iluminadas.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p16" value="Alto: quiero explorarlo ampliamente"><span class="opt-text">Alto: quiero explorarlo ampliamente</span></label>
+      <label class="opt-label"><input type="radio" name="p16" value="Medio: una noche es suficiente"><span class="opt-text">Medio: una noche es suficiente para conocerlo</span></label>
+      <label class="opt-label"><input type="radio" name="p16" value="Bajo: prefiero descansar por la noche"><span class="opt-text">Bajo: prefiero descansar por la noche</span></label>
+    </div>
+    <div class="err" id="e-p16">Por favor selecciona una opción.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SECCIÓN 4 · ALOJAMIENTO
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">🏨</span>
+    <span class="section-title">Sección 4 &nbsp;·&nbsp; Alojamiento</span>
+  </div>
+
+  <!-- P17 -->
+  <div class="question" id="w-p17">
+    <div class="q-label">
+      <span class="q-num">P17.</span>
+      <span>¿Qué es lo más importante para ti al elegir el alojamiento? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p17" value="Ubicación céntrica, cerca de transporte y atracciones"><span class="opt-text">Ubicación céntrica, cerca de transporte y atracciones</span></label>
+      <label class="opt-label"><input type="radio" name="p17" value="Tranquilidad y buen descanso"><span class="opt-text">Tranquilidad y buen descanso</span></label>
+      <label class="opt-label"><input type="radio" name="p17" value="Mejor relación calidad-precio posible"><span class="opt-text">Mejor relación calidad-precio posible</span></label>
+      <label class="opt-label"><input type="radio" name="p17" value="Vivir una experiencia local (ryokan, minshuku)"><span class="opt-text">Vivir una experiencia local (ryokan, minshuku)</span></label>
+    </div>
+    <div class="err" id="e-p17">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P18 -->
+  <div class="question" id="w-p18">
+    <div class="q-label">
+      <span class="q-num">P18.</span>
+      <span>¿Qué te genera la idea de dormir en un ryokan? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="q-hint">Un <strong>ryokan</strong> es un alojamiento tradicional japonés con habitaciones de tatami, futon en el suelo, yukata (bata de tela), onsen (baño termal) y usualmente una cena kaiseki de múltiples platos. El precio es superior al de un hotel convencional pero la experiencia es única. Requiere adaptarse a dormir en el suelo y compartir en algunos casos los baños termales.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p18" value="Mucho entusiasmo: es una de mis prioridades del viaje"><span class="opt-text">Mucho entusiasmo: es una de mis prioridades del viaje</span></label>
+      <label class="opt-label"><input type="radio" name="p18" value="Curiosidad: me gustaría probarlo al menos una noche"><span class="opt-text">Curiosidad: me gustaría probarlo al menos una noche</span></label>
+      <label class="opt-label"><input type="radio" name="p18" value="Incertidumbre: no sé si me voy a adaptar"><span class="opt-text">Incertidumbre: no sé si me voy a adaptar</span></label>
+      <label class="opt-label"><input type="radio" name="p18" value="Poco interés: prefiero hotel convencional"><span class="opt-text">Poco interés: prefiero hotel convencional</span></label>
+    </div>
+    <div class="err" id="e-p18">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P19 -->
+  <div class="question" id="w-p19">
+    <div class="q-label">
+      <span class="q-num">P19.</span>
+      <span>¿Cuántas noches en ryokan considerarías ideales? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p19" value="0 noches, prefiero hotel convencional"><span class="opt-text">0 noches, prefiero hotel convencional</span></label>
+      <label class="opt-label"><input type="radio" name="p19" value="1 noche para experimentar"><span class="opt-text">1 noche para experimentar</span></label>
+      <label class="opt-label"><input type="radio" name="p19" value="2 noches"><span class="opt-text">2 noches</span></label>
+      <label class="opt-label"><input type="radio" name="p19" value="3 o más noches"><span class="opt-text">3 o más noches</span></label>
+    </div>
+    <div class="err" id="e-p19">Por favor selecciona una opción.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SECCIÓN 5 · GASTRONOMÍA
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">🍜</span>
+    <span class="section-title">Sección 5 &nbsp;·&nbsp; Gastronomía</span>
+  </div>
+
+  <!-- P20: CHECKBOXES (múltiple) -->
+  <div class="question" id="w-p20">
+    <div class="q-label">
+      <span class="q-num">P20.</span>
+      <span>¿Tienes restricciones o preferencias alimentarias? <span class="req-star">*</span> &nbsp;<em style="font-weight:400;font-size:.82rem">(puedes elegir varias)</em></span>
+      <span class="badge badge-r">🔴 Crítico</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="checkbox" name="p20" value="Ninguna restricción"><span class="opt-text">Ninguna restricción</span></label>
+      <label class="opt-label"><input type="checkbox" name="p20" value="Evito el marisco"><span class="opt-text">Evito el marisco</span></label>
+      <label class="opt-label"><input type="checkbox" name="p20" value="Evito la carne de cerdo"><span class="opt-text">Evito la carne de cerdo</span></label>
+      <label class="opt-label"><input type="checkbox" name="p20" value="Tengo alergias (las compartiré con el grupo)"><span class="opt-text">Tengo alergias, las compartiré con el grupo</span></label>
+    </div>
+    <div class="err" id="e-p20">Por favor selecciona al menos una opción.</div>
+  </div>
+
+  <!-- P21 -->
+  <div class="question" id="w-p21">
+    <div class="q-label">
+      <span class="q-num">P21.</span>
+      <span>¿Qué tan importante es la experiencia gastronómica para ti? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p21" value="Fundamental: quiero probar todo lo auténtico"><span class="opt-text">Fundamental: quiero probar todo lo auténtico</span></label>
+      <label class="opt-label"><input type="radio" name="p21" value="Importante: me gusta explorar pero no es lo principal"><span class="opt-text">Importante: me gusta explorar pero no es lo principal</span></label>
+      <label class="opt-label"><input type="radio" name="p21" value="Indiferente: como lo que haya sin problema"><span class="opt-text">Indiferente: como lo que haya sin problema</span></label>
+    </div>
+    <div class="err" id="e-p21">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P22 -->
+  <div class="question" id="w-p22">
+    <div class="q-label">
+      <span class="q-num">P22.</span>
+      <span>¿Qué tan dispuesto/a estás a probar comida desconocida? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p22" value="Muy dispuesto/a: me entusiasma experimentar"><span class="opt-text">Muy dispuesto/a: me entusiasma experimentar</span></label>
+      <label class="opt-label"><input type="radio" name="p22" value="Bastante dispuesto/a: con algunas excepciones"><span class="opt-text">Bastante dispuesto/a: con algunas excepciones</span></label>
+      <label class="opt-label"><input type="radio" name="p22" value="Poco dispuesto/a: prefiero lo que conozco"><span class="opt-text">Poco dispuesto/a: prefiero lo que conozco</span></label>
+    </div>
+    <div class="err" id="e-p22">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P23 -->
+  <div class="question" id="w-p23">
+    <div class="q-label">
+      <span class="q-num">P23.</span>
+      <span>¿Cómo manejas el presupuesto en comidas? <span class="req-star">*</span></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p23" value="Prefiero opciones económicas (ramen, soba, bento)"><span class="opt-text">Prefiero opciones económicas: ramen, soba, bento</span></label>
+      <label class="opt-label"><input type="radio" name="p23" value="Mezcla: locales económicos y algún restaurante especial"><span class="opt-text">Mezcla: locales económicos y algún restaurante especial</span></label>
+      <label class="opt-label"><input type="radio" name="p23" value="Sin restricción: priorizo la calidad sobre el precio"><span class="opt-text">Sin restricción de presupuesto, priorizo la calidad</span></label>
+    </div>
+    <div class="err" id="e-p23">Por favor selecciona una opción.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SECCIÓN 6 · FOTOGRAFÍA
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">📷</span>
+    <span class="section-title">Sección 6 &nbsp;·&nbsp; Fotografía</span>
+  </div>
+
+  <!-- P24 -->
+  <div class="question" id="w-p24">
+    <div class="q-label">
+      <span class="q-num">P24.</span>
+      <span>¿Cuál es tu nivel de interés en la fotografía durante el viaje? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p24" value="Muy alto: organizo parte de mi agenda en torno a las fotos"><span class="opt-text">Muy alto: organizo parte de mi agenda en torno a las fotos</span></label>
+      <label class="opt-label"><input type="radio" name="p24" value="Alto: es importante pero no condiciona todo"><span class="opt-text">Alto: es importante pero no condiciona todo</span></label>
+      <label class="opt-label"><input type="radio" name="p24" value="Medio: tomo fotos ocasionales como recuerdo"><span class="opt-text">Medio: tomo fotos ocasionales como recuerdo</span></label>
+      <label class="opt-label"><input type="radio" name="p24" value="Bajo: prefiero vivir el momento sin cámara"><span class="opt-text">Bajo: prefiero vivir el momento sin cámara</span></label>
+    </div>
+    <div class="err" id="e-p24">Por favor selecciona una opción.</div>
+  </div>
+
+  <!-- P25 -->
+  <div class="question" id="w-p25">
+    <div class="q-label">
+      <span class="q-num">P25.</span>
+      <span>¿Estarías dispuesto/a a ajustar el itinerario para conseguir buenas fotos? <span class="req-star">*</span></span>
+      <span class="badge badge-y">🟡 Alto</span>
+    </div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="p25" value="Sí, sin problema"><span class="opt-text">Sí, sin problema</span></label>
+      <label class="opt-label"><input type="radio" name="p25" value="Sí, pero con tiempo limitado (máx. 30 min por parada)"><span class="opt-text">Sí, pero con tiempo limitado (máximo 30 min por parada)</span></label>
+      <label class="opt-label"><input type="radio" name="p25" value="Prefiero no alterar el itinerario por fotos"><span class="opt-text">Prefiero no alterar el itinerario por fotos</span></label>
+    </div>
+    <div class="err" id="e-p25">Por favor selecciona una opción.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SECCIÓN 7 · COMENTARIOS
+════════════════════════════════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <span class="section-icon">💬</span>
+    <span class="section-title">Sección 7 &nbsp;·&nbsp; Comentarios adicionales</span>
+  </div>
+  <div class="question">
+    <div class="q-label">
+      <span class="q-num">P26.</span>
+      <span>¿Hay algo más que quieras compartir con el grupo para el planning? <em style="font-weight:400;font-size:.82rem">(opcional)</em></span>
+      <span class="badge badge-g">🟢 Medio</span>
+    </div>
+    <div style="margin-top:.5rem">
+      <textarea name="p26" placeholder="Escribe aquí cualquier preferencia adicional, restricción especial, expectativa o algo que creas importante que el grupo sepa antes de definir el itinerario…"></textarea>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── SUBMIT ── -->
+<div class="submit-area">
+  <p>Una vez que completes todas las preguntas, genera tu respuesta para enviarla al grupo por WhatsApp.</p>
+  <button type="button" class="btn-submit" onclick="submitSurvey()">✅ &nbsp;Generar mis respuestas</button>
+  <div class="err-general" id="e-gen">Por favor completa todas las preguntas obligatorias marcadas con * antes de continuar.</div>
+</div>
+
+</form>
+
+<!-- ── RESULTS PANEL ── -->
+<div id="results-panel">
+  <h2>✅ Respuestas listas para enviar</h2>
+  <p class="sub2">Copia el texto y pégalo en el chat de WhatsApp del grupo, o usa el botón de envío directo.</p>
+  <div id="results-text"></div>
+  <button class="btn-act btn-copy" onclick="copyText()">📋 &nbsp;Copiar al portapapeles</button>
+  <a id="wa-link" class="btn-act btn-wa" href="#" target="_blank">💬 &nbsp;Enviar por WhatsApp</a>
+  <p class="results-note">El texto ya está formateado y listo para pegar en el chat grupal.</p>
+</div>
+
+</div><!-- /container -->
+
+<script>
+/* ── helpers ── */
+function radio(n){const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:null}
+function checks(n){return Array.from(document.querySelectorAll(`input[name="${n}"]:checked`)).map(e=>e.value)}
+function sel(n){const e=document.querySelector(`select[name="${n}"]`);return e&&e.value?e.value:null}
+function showErr(id,v){const e=document.getElementById(id);if(e)e.style.display=v?'block':'none'}
+function scrollTo(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ── validation & submit ── */
+function submitSurvey(){
+  let ok=true, first=null;
+  const radios=['p1','p2','p3','p4','p5','p6','p8','p9','p10','p12','p13','p14','p16','p17','p18','p19','p21','p22','p23','p24','p25'];
+  radios.forEach(n=>{
+    const v=radio(n)!==null;
+    showErr('e-'+n,!v);
+    if(!v&&!first){ok=false;first='w-'+n;}
+  });
+  ['p15','p20'].forEach(n=>{
+    const v=checks(n).length>0;
+    showErr('e-'+n,!v);
+    if(!v&&!first){ok=false;first='w-'+n;}
+  });
+  const p7f=['p7_tokyo','p7_hakone','p7_kyoto','p7_hiroshima','p7_himeji'];
+  const p7ok=p7f.every(f=>sel(f)!==null);
+  showErr('e-p7',!p7ok);
+  if(!p7ok&&!first){ok=false;first='w-p7';}
+  const p11f=['p11_cultura','p11_naturaleza','p11_gastro','p11_foto','p11_unicas'];
+  const p11ok=p11f.every(f=>sel(f)!==null);
+  showErr('e-p11',!p11ok);
+  if(!p11ok&&!first){ok=false;first='w-p11';}
+  const eg=document.getElementById('e-gen');
+  if(!ok){eg.style.display='block';if(first)scrollTo(first);return;}
+  eg.style.display='none';
+  buildResults();
+}
+
+/* ── build results text ── */
+function buildResults(){
+  const name=radio('p1')||'—';
+  const t=[
+    '🗾 ENCUESTA VIAJE A JAPÓN — NOVIEMBRE 2026',
+    '👤 Respondido por: '+name,
+    '',
+    '━━━ SECCIÓN 1: GENERALIDADES ━━━',
+    'P2. Días del viaje: '+(radio('p2')||'—'),
+    'P3. Ritmo diario: '+(radio('p3')||'—'),
+    'P4. Horas de caminata: '+(radio('p4')||'—'),
+    'P5. Tiempo personal: '+(radio('p5')||'—'),
+    'P6. Madrugar: '+(radio('p6')||'—'),
+    '',
+    '━━━ SECCIÓN 2: ITINERARIO Y CIUDADES ━━━',
+    'P7. Calificación de zonas (1=más importante):',
+    '   🏙️ Tokio y alrededores → '+(sel('p7_tokyo')||'—'),
+    '   🗻 Hakone y Monte Fuji → '+(sel('p7_hakone')||'—'),
+    '   ⛩️ Kioto, Nara y Osaka → '+(sel('p7_kyoto')||'—'),
+    '   🕊️ Hiroshima y Miyajima → '+(sel('p7_hiroshima')||'—'),
+    '   🏯 Himeji → '+(sel('p7_himeji')||'—'),
+    'P8. Hakone / Monte Fuji: '+(radio('p8')||'—'),
+    'P9. Hiroshima y Miyajima: '+(radio('p9')||'—'),
+    'P10. Traslados entre ciudades: '+(radio('p10')||'—'),
+    '',
+    '━━━ SECCIÓN 3: EXPERIENCIAS Y CULTURA ━━━',
+    'P11. Calificación de experiencias (1=más importante):',
+    '   🏛️ Cultura e historia → '+(sel('p11_cultura')||'—'),
+    '   🌿 Naturaleza → '+(sel('p11_naturaleza')||'—'),
+    '   🍜 Gastronomía → '+(sel('p11_gastro')||'—'),
+    '   📷 Fotografía → '+(sel('p11_foto')||'—'),
+    '   🍵 Experiencias únicas → '+(sel('p11_unicas')||'—'),
+    'P12. Interés en templos: '+(radio('p12')||'—'),
+    'P13. Experiencia cultural prioritaria: '+(radio('p13')||'—'),
+    'P14. Importancia de compras: '+(radio('p14')||'—'),
+    'P15. Tipos de compras: '+(checks('p15').join(' | ')||'—'),
+    'P16. Vida nocturna Tokio: '+(radio('p16')||'—'),
+    '',
+    '━━━ SECCIÓN 4: ALOJAMIENTO ━━━',
+    'P17. Prioridad en alojamiento: '+(radio('p17')||'—'),
+    'P18. Ryokan (impresión): '+(radio('p18')||'—'),
+    'P19. Noches en ryokan: '+(radio('p19')||'—'),
+    '',
+    '━━━ SECCIÓN 5: GASTRONOMÍA ━━━',
+    'P20. Restricciones alimentarias: '+(checks('p20').join(' | ')||'—'),
+    'P21. Importancia gastronomía: '+(radio('p21')||'—'),
+    'P22. Comida desconocida: '+(radio('p22')||'—'),
+    'P23. Presupuesto comidas: '+(radio('p23')||'—'),
+    '',
+    '━━━ SECCIÓN 6: FOTOGRAFÍA ━━━',
+    'P24. Interés en fotografía: '+(radio('p24')||'—'),
+    'P25. Ajustar itinerario por fotos: '+(radio('p25')||'—'),
+    '',
+    '━━━ SECCIÓN 7: COMENTARIOS ━━━',
+    'P26. '+(document.querySelector('textarea[name="p26"]').value.trim()||'Sin comentarios adicionales'),
+  ];
+  const txt=t.join('\n');
+  document.getElementById('results-text').textContent=txt;
+  document.getElementById('wa-link').href='https://wa.me/?text='+encodeURIComponent(txt);
+  const panel=document.getElementById('results-panel');
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+/* ── copy to clipboard ── */
+function copyText(){
+  const txt=document.getElementById('results-text').textContent;
+  const btn=document.querySelector('.btn-copy');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>{
+      btn.textContent='✅  ¡Copiado!';
+      setTimeout(()=>{btn.innerHTML='📋 &nbsp;Copiar al portapapeles';},2500);
+    });
+  } else {
+    const ta=document.createElement('textarea');
+    ta.value=txt;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);
+    btn.textContent='✅  ¡Copiado!';
+    setTimeout(()=>{btn.innerHTML='📋 &nbsp;Copiar al portapapeles';},2500);
+  }
+}
+</script>
+</body>
+</html>
